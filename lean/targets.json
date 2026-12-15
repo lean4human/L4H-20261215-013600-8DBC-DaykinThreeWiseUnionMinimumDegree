@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "495957d049c45335fce84a5bd4065efa3f58e55fad9c3f0cd2168cbed618868e",
+      "source": {
+        "revision": "29f728199bd8ab0f47f85c4221537c2700e231d0",
+        "path": "README.md",
+        "sha256": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322",
+        "authors": [
+          "David E. Daykin"
+        ],
+        "locator": "Section 1, Conjecture 1.4 restricted to three-wise unions, and Section 4, pages 2 and 5",
+        "prior_credit": "David E. Daykin posed the minimum degree conjecture. Peter Frankl and Jian Wang state the remaining three-wise case and give a partial bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n$ with $n\\ge 4$ and every covering three-wise union family on an $n$-element ground set, some element belongs to at most $2^{n-4}$ members.",
+          "title": "Daykin’s minimum degree conjecture for three-wise union families",
+          "value": "Settles the remaining case of the conjecture stated in the fixed edition."
+        },
+        "zh": {
+          "statement": "对任意满足 $n\\ge 4$ 的整数 $n$，设一个 $n$ 元全集上的集合族覆盖全集，且任取三个成员的并集都不等于全集。则存在一个元素，至多属于 $2^{n-4}$ 个成员。",
+          "title": "Daykin 的三重并集族最小度猜想",
+          "value": "解决该固定版本所陈述的最后一种猜想情形。"
+        }
+      }
+    }
+  }
 }
