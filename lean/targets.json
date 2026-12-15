@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "495957d049c45335fce84a5bd4065efa3f58e55fad9c3f0cd2168cbed618868e",
-      "source": {
-        "revision": "29f728199bd8ab0f47f85c4221537c2700e231d0",
-        "path": "README.md",
-        "sha256": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322",
-        "authors": [
-          "David E. Daykin"
-        ],
-        "locator": "Section 1, Conjecture 1.4 restricted to three-wise unions, and Section 4, pages 2 and 5",
-        "prior_credit": "David E. Daykin posed the minimum degree conjecture. Peter Frankl and Jian Wang state the remaining three-wise case and give a partial bound."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n$ with $n\\ge 4$ and every covering three-wise union family on an $n$-element ground set, some element belongs to at most $2^{n-4}$ members.",
@@ -35,7 +23,43 @@
           "title": "Daykin 的三重并集族最小度猜想",
           "value": "解决该固定版本所陈述的最后一种猜想情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n = 4 the bound is one. The audited proof uses that any member with two elements and two covering witnesses would violate the three-wise condition.",
+        "correspondence": {
+          "conclusion": "Some element has degree at most two to the power n minus four.",
+          "correspondence": "Existence of a low-degree point is equivalent to the stated minimum-degree inequality because the ground set is finite and nonempty.",
+          "definitions": "The family contains distinct subsets of the finite ground set. Covering means each element is in at least one member. Three-wise union means no three chosen members, allowing repetition, cover the ground set.",
+          "hypotheses": "n at least four, a covering family and the three-wise union property.",
+          "reviewer": "site-review-xRSB5hGbSSIbIMK9joNnWIjeLNGhiRl2IN0Mypu1kME",
+          "scope": "Section 1, Conjecture 1.4 restricted to three-wise unions, and Section 4, pages 2 and 5",
+          "source_statement": "The finite family, covering condition, three-way union condition and low-degree witness are all explicit."
+        },
+        "dependencies": "Mathlib finite sets and cardinalities.",
+        "domains": "A finite family of finite subsets of Fin n, with natural degrees.",
+        "evidence": {
+          "audit_sha256": "3904f80ee8a2bbb3a1fa2e7f4fed6390ac64943c2bc2d650097078b82328a2ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "414a706c42e7106b3ba6be8f7f3a6f726d6267c3ecebd43e9a199b24c0c4d90d"
+        },
+        "nonvacuity": "At every allowed n, the family of all singletons covers the ground set and no three choices cover it.",
+        "preparer": "site-publication-29f728199bd8ab0f47f85c4221537c2700e231d0",
+        "reviewer": "site-review-xRSB5hGbSSIbIMK9joNnWIjeLNGhiRl2IN0Mypu1kME",
+        "source_sha256": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322",
+        "target_digest": "495957d049c45335fce84a5bd4065efa3f58e55fad9c3f0cd2168cbed618868e"
+      },
+      "source": {
+        "authors": [
+          "David E. Daykin"
+        ],
+        "locator": "Section 1, Conjecture 1.4 restricted to three-wise unions, and Section 4, pages 2 and 5",
+        "path": "README.md",
+        "prior_credit": "David E. Daykin posed the minimum degree conjecture. Peter Frankl and Jian Wang state the remaining three-wise case and give a partial bound.",
+        "revision": "29f728199bd8ab0f47f85c4221537c2700e231d0",
+        "sha256": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322"
+      },
+      "state": "ready",
+      "target_digest": "495957d049c45335fce84a5bd4065efa3f58e55fad9c3f0cd2168cbed618868e"
     }
   }
 }
