@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The only remaining case of Conjecture 1.4 is $r=3$.",
+      "id": "three-wise-case",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 4 ≤ n → ∀ F : Finset (Finset (Fin n)),\n    daykinCovering F → daykinThreeWiseUnion F →\n    ∃ x : Fin n, daykinDegree F x ≤ 2 ^ (n - 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29f728199bd8ab0f47f85c4221537c2700e231d0",
+  "reading": {
+    "en": {
+      "contribution": "The finite family, covering condition, three-way union condition and low-degree witness are all explicit.",
+      "credit": "David E. Daykin posed the minimum degree conjecture. Peter Frankl and Jian Wang state the remaining three-wise case and give a partial bound.",
+      "motivation": "Settles the remaining case of the conjecture stated in the fixed edition.",
+      "statement": "For every integer $n$ with $n\\ge 4$ and every covering three-wise union family on an $n$-element ground set, some element belongs to at most $2^{n-4}$ members.",
+      "title": "Daykin’s minimum degree conjecture for three-wise union families"
+    },
+    "zh": {
+      "contribution": "形式命题明确写出有限集合族、覆盖条件、三重并集条件及低度元素。",
+      "credit": "David E. Daykin 提出最小度猜想。Peter Frankl 与 Jian Wang 陈述了尚未解决的三重并集情形并给出部分估计。",
+      "motivation": "解决该固定版本所陈述的最后一种猜想情形。",
+      "statement": "对任意满足 $n\\ge 4$ 的整数 $n$，设一个 $n$ 元全集上的集合族覆盖全集，且任取三个成员的并集都不等于全集。则存在一个元素，至多属于 $2^{n-4}$ 个成员。",
+      "title": "Daykin 的三重并集族最小度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree",
+  "review_scope": {
+    "boundary_cases": "At n = 4 the bound is one. The audited proof uses that any member with two elements and two covering witnesses would violate the three-wise condition.",
+    "correspondence": {
+      "conclusion": "Some element has degree at most two to the power n minus four.",
+      "correspondence": "Existence of a low-degree point is equivalent to the stated minimum-degree inequality because the ground set is finite and nonempty.",
+      "definitions": "The family contains distinct subsets of the finite ground set. Covering means each element is in at least one member. Three-wise union means no three chosen members, allowing repetition, cover the ground set.",
+      "hypotheses": "n at least four, a covering family and the three-wise union property.",
+      "reviewer": "site-review-xRSB5hGbSSIbIMK9joNnWIjeLNGhiRl2IN0Mypu1kME",
+      "scope": "Section 1, Conjecture 1.4 restricted to three-wise unions, and Section 4, pages 2 and 5",
+      "source_statement": "The finite family, covering condition, three-way union condition and low-degree witness are all explicit."
+    },
+    "dependencies": "Mathlib finite sets and cardinalities.",
+    "domains": "A finite family of finite subsets of Fin n, with natural degrees.",
+    "nonvacuity": "At every allowed n, the family of all singletons covers the ground set and no three choices cover it.",
+    "preparer": "site-publication-29f728199bd8ab0f47f85c4221537c2700e231d0",
+    "reviewer": "site-review-xRSB5hGbSSIbIMK9joNnWIjeLNGhiRl2IN0Mypu1kME",
+    "source_sha256": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322",
+    "target_digest": "495957d049c45335fce84a5bd4065efa3f58e55fad9c3f0cd2168cbed618868e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David E. Daykin"
+    ],
+    "locator": "Section 1, Conjecture 1.4 restricted to three-wise unions, and Section 4, pages 2 and 5",
+    "path": "README.md",
+    "prior_credit": "David E. Daykin posed the minimum degree conjecture. Peter Frankl and Jian Wang state the remaining three-wise case and give a partial bound.",
+    "revision": "29f728199bd8ab0f47f85c4221537c2700e231d0",
+    "sha256": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322"
+  },
+  "source_digest": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322",
+  "sources": {
+    "README.md": {
+      "sha256": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\ndef daykinDegree {n : ℕ} (F : Finset (Finset (Fin n))) (x : Fin n) : ℕ :=\n  (F.filter fun A => x ∈ A).card\n\ndef daykinCovering {n : ℕ} (F : Finset (Finset (Fin n))) : Prop :=\n  ∀ x : Fin n, ∃ A ∈ F, x ∈ A\n\ndef daykinThreeWiseUnion {n : ℕ} (F : Finset (Finset (Fin n))) : Prop :=\n  ∀ A ∈ F, ∀ B ∈ F, ∀ C ∈ F, A ∪ B ∪ C ≠ Finset.univ\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 4 ≤ n → ∀ F : Finset (Finset (Fin n)),\n    daykinCovering F → daykinThreeWiseUnion F →\n    ∃ x : Fin n, daykinDegree F x ≤ 2 ^ (n - 4)\n",
+    "state": "preparing",
+    "target_digest": "495957d049c45335fce84a5bd4065efa3f58e55fad9c3f0cd2168cbed618868e"
+  },
+  "target_id": "proposition"
+}

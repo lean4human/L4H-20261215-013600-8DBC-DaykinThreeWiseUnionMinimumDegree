@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At four ground points the exponent is zero, so the upper bound is one and the vertex domain is nonempty.",
+      "clause": "three-wise-case",
+      "conclusion": "Existence of a point with degree at most two to the power n minus four gives exactly the stated minimum-degree inequality.",
+      "definitions": "The filter counts the members containing a point. Removing the point is a bijection onto its link.",
+      "dependencies": "Finset filters and union are the only counting operations, and Fin n supplies the finite vertex type.",
+      "hypotheses": "The family covers all points and the union of any three chosen members, with repetition allowed, omits a point.",
+      "nonvacuity": "The family of singletons on four points satisfies all hypotheses and every point has degree one.",
+      "quantifiers": "The ground-set size ranges over all integers at least four and the conclusion supplies a vertex for every eligible family.",
+      "scope_and_credit": "The result is the three-wise restriction of Daykin’s Conjecture one dot four, identified as remaining in Section four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "414a706c42e7106b3ba6be8f7f3a6f726d6267c3ecebd43e9a199b24c0c4d90d",
+  "repository": "lean4human/L4H-20261215-013600-8DBC-DaykinThreeWiseUnionMinimumDegree",
+  "reviewer_operation": "site-review-xRSB5hGbSSIbIMK9joNnWIjeLNGhiRl2IN0Mypu1kME",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim at Section 1, Conjecture 1.4 restricted to three-wise unions, and Section 4, pages 2 and 5 against the frozen source and its definitions. This is the full remaining three-wise case. Section four supplies only a weaker unconditional coefficient.",
+  "source_digest": "1489a9beeefe72bd1857a221321f6d4230c4a4eface520f7d355262d64401322",
+  "target_id": "proposition"
+}
